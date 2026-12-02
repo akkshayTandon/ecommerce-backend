@@ -1,11 +1,13 @@
 // config/db.js
 import { connect } from 'mongoose';
+import dotenv from 'dotenv';
+dotenv.config(); // Load environment variables from .env file
 
 // mongoose.connection.useDB('your-database-name'); // If you want to specify a database name, otherwise it will use the one in the connection string
 
 const connectDB = async () => {
   try {
-    const conn = await connect("mongodb+srv://akkshay65_db_user:AhCcWaMOwTogbSxw@my-first-mongo-cluster.pfp6h5i.mongodb.net/?appName=my-first-mongo-cluster", {
+    const conn = await connect(process.env.MONGODB_URI, {
       // Options to avoid deprecation warnings
       // useNewUrlParser: true,
       // useUnifiedTopology: true,
